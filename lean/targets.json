@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020438-9840-ExactMutuallyUnbiasedBasisMinimumForPptEntanglement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive local dimension $d$, determine the least positive integer $m$ for which there exist an indexed family $\\mathcal{M}_m$ of $m$ pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$, a shift $s$ modulo $d$, and a positive-partial-transpose density matrix $\\rho$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that\n$$\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal{M}_m,s)\\rho\\bigr)<0.\n$$\nDetermine the answer uniformly in $d$, reporting when no such family, shift and state exist. A finite answer requires attainability at that cardinality and exclusion of detection for every smaller cardinality, over all allowed families, shifts and states. The Lean target expresses exact determination as a total computation and uses the output $0$ for dimensions with no detection.",
+          "title": "The exact minimum number of mutually unbiased bases for PPT entanglement detection",
+          "value": "An exact answer determines the least number of local basis measurements for this witness family in each dimension and identifies dimensions in which the family cannot detect any state with positive partial transpose."
+        },
+        "zh": {
+          "statement": "对每个正的局部维数 $d$，求满足以下条件的最小正整数 $m$。存在 $\\mathbb C^d$ 中由 $m$ 组两两相互无偏的正交归一基组成的编号基族 $\\mathcal{M}_m$、一个模 $d$ 的移位 $s$，以及 $\\mathbb C^d\\otimes\\mathbb C^d$ 上具有正部分转置的密度矩阵 $\\rho$，使\n$$\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal{M}_m,s)\\rho\\bigr)<0.\n$$\n给出适用于所有 $d$ 的确定方法，并指出在哪些维数不存在满足条件的基族、移位和态。若答案有限，须证明该基数可达，并对每个较小基数排除所有允许的基族、移位和态。Lean 目标用一个总能终止的计算来表述精确求值，并用输出 $0$ 表示该维数下无法检测。",
+          "title": "用相互无偏基见证检测正部分转置纠缠所需的精确最少基数",
+          "value": "精确答案确定这个见证族在各局部维数中所需的最少基测量数，并判定在哪些维数该见证族无法检测任何具有正部分转置的态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joonwoo Bae",
+          "Anindita Bera",
+          "Dariusz Chruściński",
+          "Beatrix C. Hiesmayr",
+          "Daniel McNulty"
+        ],
+        "locator": "arXiv version two, page eight, Section IX, last paragraph. The problem asks for the general minimum. Page three, Section II, defines the shifted witness and its partial transpose.",
+        "path": "README.md",
+        "prior_credit": "Bae, Bera, Chruściński, Hiesmayr and McNulty posed the minimum question and gave the witness, a general sufficient condition for available families, and low-dimensional results. The TrureTuring team certified detection with four bases in local dimension eight.",
+        "revision": "2629cdfcc67266f3d974c830b92174d2d29541c1",
+        "sha256": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226"
+      },
+      "state": "preparing",
+      "target_digest": "40d48ff14f1103bf34c7db354de37bad7710e4c1cf360d465dfea4aa2f33363d"
+    }
+  }
 }
