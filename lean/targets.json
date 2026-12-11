@@ -24,6 +24,30 @@
           "value": "精确答案确定这个见证族在各局部维数中所需的最少基测量数，并判定在哪些维数该见证族无法检测任何具有正部分转置的态。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero dimension is outside the correctness condition and zero bases fail by definition. The shift includes all residues. A zero trace expectation fails detection. When no positive count detects, the output is zero.",
+        "correspondence": {
+          "conclusion": "A single terminating computation must give an attainable least positive count when detection is possible and report failure when every count fails.",
+          "correspondence": "The finite complex matrices encode the bases by their columns, both PSD conditions encode the PPT state, and the trace test uses the partial transpose of the original shifted witness.",
+          "definitions": "Sections One and Two define pairwise unbiased orthonormal bases, the canonical first basis, the modular shift, and the witness and its partial transpose in the canonical coordinates.",
+          "hypotheses": "Each positive local dimension is tested on a bipartite space with equal local dimensions. Feasibility requires a positive number of bases, a choice of shift and a positive-partial-transpose density matrix.",
+          "reviewer": "site-review-YWs4mvxkqDndYVFX2yPhJ_qagaXTNnnTMwG-bqkWEOA",
+          "scope": "The target covers the general question in Section Nine for this specific witness family. The frozen manuscript states the choice to express exact determination through one total computation with a zero output for impossibility.",
+          "source_statement": "The last paragraph of Section Nine on page eight of the fixed second arXiv version asks for the general minimum number of mutually unbiased bases needed for bound entanglement detection with the witnesses studied in the paper."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib. The interpretation of the trace sign uses the original paper’s separable-state bound. The TrureTuring certificate is prior evidence for one feasible count.",
+        "domains": "Positive natural dimensions and counts, finite complex matrix bases, a residue modulo the local dimension, and complex matrices on the tensor product of two local spaces of the same dimension.",
+        "evidence": {
+          "audit_sha256": "02d02421d750d8a130676ea0d2f43930f0738499c643efb9574865086d73ea3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e7785e5799231e9ffcee7bfa7c80452045e36c38a009d7d1c91ad8ee59f715a5"
+        },
+        "nonvacuity": "Detection requires actual bases and a state with a negative expectation. The original paper supplies low-dimensional examples and the pinned four-basis certificate gives a successful case in dimension eight.",
+        "preparer": "site-publication-2629cdfcc67266f3d974c830b92174d2d29541c1",
+        "reviewer": "site-review-YWs4mvxkqDndYVFX2yPhJ_qagaXTNnnTMwG-bqkWEOA",
+        "source_sha256": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226",
+        "target_digest": "40d48ff14f1103bf34c7db354de37bad7710e4c1cf360d465dfea4aa2f33363d"
+      },
       "source": {
         "authors": [
           "Joonwoo Bae",
@@ -38,7 +62,7 @@
         "revision": "2629cdfcc67266f3d974c830b92174d2d29541c1",
         "sha256": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40d48ff14f1103bf34c7db354de37bad7710e4c1cf360d465dfea4aa2f33363d"
     }
   }
