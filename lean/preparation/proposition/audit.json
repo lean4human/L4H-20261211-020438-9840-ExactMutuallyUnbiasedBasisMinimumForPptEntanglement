@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is outside the search over dimensions and zero bases cannot yield detection. A positive dimension admits every residue represented by its finite index type.",
+      "clause": "detection-domain",
+      "conclusion": "These choices provide the data for a single successful detection. The least count is then taken over the successful positive counts.",
+      "definitions": "The two finite coordinate sets index the local complex vector space and its tensor square. The larger matrix uses ordered pairs of local coordinates.",
+      "dependencies": "The two tensor factors and the chosen shift feed the matrix expression and density conditions in the following clauses.",
+      "hypotheses": "A candidate basis count must be positive. The bipartite state has both local dimensions equal, as fixed by the question in the paper.",
+      "nonvacuity": "The existence of these data is tested for each count. The statement has a separate output for dimensions with no successful data.",
+      "quantifiers": "Every positive local dimension is an input. For a proposed basis count, the ordered bases, one residue shift and one density matrix are jointly existential.",
+      "scope_and_credit": "The five authors ask the general minimum question in Section Nine. The domain and the construction being tested come from Sections One and Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single basis the cross-basis constraint is empty. The positivity of the basis count makes the zeroth basis index valid.",
+      "clause": "mutually-unbiased-bases",
+      "conclusion": "The squared norm of every cross inner product equals one divided by the local dimension, exactly the condition for mutual unbiasedness.",
+      "definitions": "A square complex unitary matrix has orthonormal columns forming a basis. Its conjugate transpose multiplied by the other basis matrix contains the cross inner products.",
+      "dependencies": "The test uses finite square matrices, their unitary groups, complex conjugate transpose and the complex norm, all from Mathlib.",
+      "hypotheses": "The zeroth basis is the ordered canonical basis. Distinct basis labels enforce the cross-basis constraint, and unitarity governs each basis separately.",
+      "nonvacuity": "The canonical basis supplies an orthonormal choice at a single basis, while the witness separately decides whether that choice detects.",
+      "quantifiers": "Every member of the chosen family is a basis, and every pair of column indices is tested for each pair of distinct family indices.",
+      "scope_and_credit": "Section One defines unbiasedness for distinct bases and Section Two fixes the first basis. Indexed columns retain the ordering relevant to the shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite addition reduces the shifted coordinate modulo the dimension. The shift domain includes zero and the half-turn residue in even dimension.",
+      "clause": "shifted-partial-transpose-witness",
+      "conclusion": "The witness is the stated scalar multiple of the bipartite identity minus the shifted canonical sum and the unshifted correlations with conjugated second projectors.",
+      "definitions": "A column outer product with its entrywise conjugate is a rank-one projector. A single diagonal entry represents the product of two canonical rank-one projectors.",
+      "dependencies": "Finite matrix sums, Kronecker products and entrywise complex conjugation give the partial transpose of the operator used in the separable-state bound.",
+      "hypotheses": "The zeroth basis is the identity and the shift acts on its second factor. The remaining basis labels use their own projectors in the two factors.",
+      "nonvacuity": "At one basis the noncanonical sum is empty, while the shifted canonical sum is still present. At a positive dimension the scalar divisor is nonzero.",
+      "quantifiers": "For the chosen family and shift, the first sum ranges over every canonical coordinate. The second sum ranges over every nonzero basis label and all its columns.",
+      "scope_and_credit": "Section Two defines the shifted operator and its partial transpose before equations two and three, and subtracts the operator in equation four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefinite allows zero eigenvalues in either matrix. The trace-one condition rules out the zero state.",
+      "clause": "density-and-partial-transpose",
+      "conclusion": "The chosen matrix is a normalized positive-partial-transpose state, the class tested for detection throughout the source paper.",
+      "definitions": "Second-factor partial transposition exchanges the second entries of the row and column pairs and keeps both first entries in place.",
+      "dependencies": "The target uses Mathlib trace and positive semidefiniteness on the bipartite matrix and computes the partial transpose by its individual entries.",
+      "hypotheses": "Both the original matrix and its second-factor partial transpose are positive semidefinite. The original matrix has complex trace equal to one.",
+      "nonvacuity": "PPT density matrices include separable states. The independent strict expectation test distinguishes a detected entangled example from these states.",
+      "quantifiers": "One density matrix on the tensor square is chosen. The formula for its partial transpose applies to every row and column index pair.",
+      "scope_and_credit": "Sections One and Two use positivity under partial transposition in the canonical basis. The formula records the particular tensor factor used in the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An expectation equal to zero meets the separable bound and fails the strict detection test.",
+      "clause": "negative-expectation",
+      "conclusion": "The real part of the trace must be strictly negative. The source separable-state bound makes such a PPT state entangled.",
+      "definitions": "The expectation is the trace of the product of the partial-transposed witness and the density matrix. Hermiticity makes the trace real.",
+      "dependencies": "The target tests the numerical inequality directly. Its physical interpretation uses the original authors’ separable-state bound in Section Two.",
+      "hypotheses": "The matrix already satisfies positivity, normalization and positivity under partial transposition, and the witness is exactly the shifted construction.",
+      "nonvacuity": "The certified dimension-eight example gives a strictly negative value with four bases, so the detection predicate has a known successful instance.",
+      "quantifiers": "For the chosen shift, basis family and PPT density matrix, a single strict inequality tests the witness expectation.",
+      "scope_and_credit": "The direction comes from equation one and the upper separable bound in equation three, combined with the witness in equation four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero branch has no feasible positive count. Since detection requires a positive count, the zero output is reserved for that branch.",
+      "clause": "least-count-and-no-detection",
+      "conclusion": "Every successful count is at least the reported count, which excludes detection at all smaller counts across all possible choices.",
+      "definitions": "The predicate detects a count if some family, residue shift and PPT density matrix satisfy the earlier clauses. The least count is the least successful one.",
+      "dependencies": "Both branches depend on the same detection predicate and the ordinary order on the natural numbers.",
+      "hypotheses": "The zero branch certifies failure for every count. A positive output must itself satisfy detection and therefore comes with actual witness data.",
+      "nonvacuity": "The paper gives concrete feasible counts, including three in local dimension three. The two obligations determine a unique output for each positive dimension.",
+      "quantifiers": "For all positive dimensions the chosen output must satisfy one branch. In that dimension the two branches test all natural candidate counts.",
+      "scope_and_credit": "The last paragraph of Section Nine poses determination of the minimum in general. The fixed numerical prediction is a separate conjecture in Section Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero as an input lies outside the mathematical domain. Zero as an output on that domain encodes the separate no-detection case.",
+      "clause": "uniform-total-computation",
+      "conclusion": "The obligation is a uniform terminating determination of the true minimum or of total failure. A positive answer must be attainable and optimal.",
+      "definitions": "The partial-recursiveness condition is applied to an always-defined partial function, so it expresses total computability of the reported answer.",
+      "dependencies": "Mathlib supplies the partial-recursiveness predicate and the always-defined partial value. The target couples those notions to an explicit correctness specification.",
+      "hypotheses": "The output specification applies to positive dimensions. The total program also accepts zero as input, whose output is unrestricted.",
+      "nonvacuity": "The correctness conditions force the genuine values on positive dimensions. A procedure returning zero everywhere fails at dimensions with known witnesses.",
+      "quantifiers": "One function is quantified before the dimension, and correctness then holds at each positive dimension for that same function.",
+      "scope_and_credit": "Section Nine asks for the general exact minimum. The manuscript explicitly chooses a uniform total computation and a zero convention for expressing its answer in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7785e5799231e9ffcee7bfa7c80452045e36c38a009d7d1c91ad8ee59f715a5",
+  "repository": "lean4human/L4H-20261211-020438-9840-ExactMutuallyUnbiasedBasisMinimumForPptEntanglement",
+  "reviewer_operation": "site-review-YWs4mvxkqDndYVFX2yPhJ_qagaXTNnnTMwG-bqkWEOA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Nine of the paper asks explicitly for the general minimum of the witness family defined in Section Two. The anchored clauses cover the positive input dimension and count, the existential family, shift and state, every witness term, both positive semidefiniteness conditions, trace normalization and the strict sign. The correctness requirement covers attainability and all smaller counts, with an exhaustive failure branch and a uniform total computation as stated in the frozen manuscript. The fixed-threshold conjecture in Section Eight, the universal pair question and the basis-removal question have separate formulations. The pinned dimension-eight certificate supplies an upper bound for the general question.",
+  "source_digest": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226",
+  "target_id": "proposition"
+}

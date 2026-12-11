@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive local dimension $d$, determine the least positive integer $m$ for which there exist an indexed family $\\mathcal{M}_m$ of $m$ pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$, a shift $s$ modulo $d$, and a positive-partial-transpose density matrix $\\rho$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that\n$$\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal{M}_m,s)\\rho\\bigr)<0.\n$$",
+      "id": "detection-domain",
+      "lean_fragment": "  let detects : ℕ → ℕ → Prop := fun d m =>\n    ∃ (hm : 0 < m) (U : Fin m → Matrix (Fin d) (Fin d) ℂ) (s : Fin d)\n      (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the bases by $\\alpha=0,\\ldots,m-1$ and their vectors by $i=0,\\ldots,d-1$. The basis $\\mathcal{B}_0=(e_0,\\ldots,e_{d-1})$ is the canonical basis. Write $u_{\\alpha i}$ for the $i$th vector of basis $\\mathcal{B}_\\alpha$. The vectors within each basis are orthonormal, and $|\\langle u_{\\alpha i},u_{\\beta j}\\rangle|^2=1/d$ whenever $\\alpha\\ne\\beta$, for all $i,j$.",
+      "id": "mutually-unbiased-bases",
+      "lean_fragment": "      (∀ a, U a ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n      U ⟨0, hm⟩ = 1 ∧\n      (∀ a b, a ≠ b → ∀ i j,\n        ‖(Matrix.conjTranspose (U a) * U b) i j‖ ^ 2 = 1 / (d : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_{\\alpha i}=u_{\\alpha i}u_{\\alpha i}^\\dagger$ and $E_l=e_le_l^\\dagger$. Use the partial transpose of the witness in Equation (4) of the paper.\n$$\nW^\\Gamma(\\mathcal{M}_m,s)\n  =\\frac{d+m-1}{d}I_{d^2}\n   -\\sum_{l=0}^{d-1} E_l\\otimes E_{l+s}\n   -\\sum_{\\alpha=1}^{m-1}\\sum_{i=0}^{d-1}\n      P_{\\alpha i}\\otimes\\overline{P_{\\alpha i}}.\n$$\nThe bar denotes entrywise complex conjugation in the canonical basis. In the shifted term $l+s$ is taken modulo $d$, and $s$ ranges over all residue classes.",
+      "id": "shifted-partial-transpose-witness",
+      "lean_fragment": "      let projector (a : Fin m) (i : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n        Matrix.vecMulVec (fun x => U a x i) (star (fun x => U a x i))\n      let shifted : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        Finset.univ.sum fun l : Fin d => Matrix.single (l, l + s) (l, l + s) (1 : ℂ)\n      let unshifted : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        (Finset.univ.filter fun a : Fin m => a.val ≠ 0).sum fun a =>\n          Finset.univ.sum fun i : Fin d =>\n            Matrix.kronecker (projector a i) ((projector a i).map (star : ℂ → ℂ))\n      let witness : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        (((d : ℂ) + (m : ℂ) - 1) / (d : ℂ)) • 1 - shifted - unshifted",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state satisfies $\\rho\\succeq0$, $\\operatorname{Tr}(\\rho)=1$, and $\\rho^\\Gamma\\succeq0$. Partial transposition exchanges the second indices in matrix entries, so $(\\rho^\\Gamma)_{(i,j),(k,l)}=\\rho_{(i,l),(k,j)}$.",
+      "id": "density-and-partial-transpose",
+      "lean_fragment": "      (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n      let transposeB : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        fun x y => ρ (x.1, y.2) (y.1, x.2)\n      let projector (a : Fin m) (i : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n        Matrix.vecMulVec (fun x => U a x i) (star (fun x => U a x i))\n      let shifted : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        Finset.univ.sum fun l : Fin d => Matrix.single (l, l + s) (l, l + s) (1 : ℂ)\n      let unshifted : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        (Finset.univ.filter fun a : Fin m => a.val ≠ 0).sum fun a =>\n          Finset.univ.sum fun i : Fin d =>\n            Matrix.kronecker (projector a i) ((projector a i).map (star : ℂ → ℂ))\n      let witness : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        (((d : ℂ) + (m : ℂ) - 1) / (d : ℂ)) • 1 - shifted - unshifted\n      (∀ a, U a ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n      U ⟨0, hm⟩ = 1 ∧\n      (∀ a b, a ≠ b → ∀ i j,\n        ‖(Matrix.conjTranspose (U a) * U b) i j‖ ^ 2 = 1 / (d : ℝ)) ∧\n      ρ.PosSemidef ∧ Matrix.trace ρ = 1 ∧ transposeB.PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal{M}_m,s)\\rho\\bigr)<0.\n$$",
+      "id": "negative-expectation",
+      "lean_fragment": "      ρ.PosSemidef ∧ Matrix.trace ρ = 1 ∧ transposeB.PosSemidef ∧\n      (Matrix.trace (witness * ρ)).re < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the answer uniformly in $d$, reporting when no such family, shift and state exist. A finite answer requires attainability at that cardinality and exclusion of detection for every smaller cardinality, over all allowed families, shifts and states.",
+      "id": "least-count-and-no-detection",
+      "lean_fragment": "    ∀ d : ℕ, 0 < d →\n      (minimum d = 0 ∧ ∀ m : ℕ, ¬ detects d m) ∨\n      (detects d (minimum d) ∧ ∀ m : ℕ, detects d m → minimum d ≤ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the answer uniformly in $d$, reporting when no such family, shift and state exist. A finite answer requires attainability at that cardinality and exclusion of detection for every smaller cardinality, over all allowed families, shifts and states. The Lean target expresses exact determination as a total computation and uses the output $0$ for dimensions with no detection.",
+      "id": "uniform-total-computation",
+      "lean_fragment": "  ∃ minimum : ℕ → ℕ,\n    Nat.Partrec (fun d => Part.some (minimum d)) ∧\n    ∀ d : ℕ, 0 < d →\n      (minimum d = 0 ∧ ∀ m : ℕ, ¬ detects d m) ∨\n      (detects d (minimum d) ∧ ∀ m : ℕ, detects d m → minimum d ≤ m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2629cdfcc67266f3d974c830b92174d2d29541c1",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies one terminating computation for every positive local dimension. The result certifies attainability and minimality when detection is possible, and uses zero to report that every allowed choice fails. The detection test uses a strictly negative witness expectation on a positive-partial-transpose density matrix.",
+      "credit": "Joonwoo Bae, Anindita Bera, Dariusz Chruściński, Beatrix C. Hiesmayr and Daniel McNulty posed the general minimum question in Section Nine and defined the shifted witness in Section Two. They proved a sufficient condition and gave low-dimensional results. TrureTuring certified detection with four bases in dimension eight, giving an upper bound there and refuting the separate threshold conjecture.",
+      "motivation": "The authors seek the smallest measurement budget that allows their shifted witness to detect a state whose partial transpose is positive. An exact answer identifies the required number of local basis measurements in every dimension and tells when this witness family cannot detect any such state.",
+      "statement": "For each positive local dimension $d$, determine the least positive integer $m$ for which there exist an indexed family $\\mathcal{M}_m$ of $m$ pairwise mutually unbiased orthonormal bases of $\\mathbb C^d$, a shift $s$ modulo $d$, and a positive-partial-transpose density matrix $\\rho$ on $\\mathbb C^d\\otimes\\mathbb C^d$ such that\n$$\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal{M}_m,s)\\rho\\bigr)<0.\n$$\nDetermine the answer uniformly in $d$, reporting when no such family, shift and state exist. A finite answer requires attainability at that cardinality and exclusion of detection for every smaller cardinality, over all allowed families, shifts and states. The Lean target expresses exact determination as a total computation and uses the output $0$ for dimensions with no detection.",
+      "title": "The exact minimum number of mutually unbiased bases for PPT entanglement detection"
+    },
+    "zh": {
+      "contribution": "形式化要求一个对所有正局部维数都终止的计算。可检测时，返回基数须有实例达到，并排除每个较小基数。无法检测时，用零表示所有允许的选择均失败。检测标准是正部分转置密度矩阵上的见证期望严格为负。",
+      "credit": "Joonwoo Bae、Anindita Bera、Dariusz Chruściński、Beatrix C. Hiesmayr 和 Daniel McNulty 在第九节提出一般最小值问题，并在第二节定义移位见证。他们给出充分条件和低维结果。TrureTuring 验证了八维四基的检测实例，给出该维数的上界，并否证了另行提出的阈值猜想。",
+      "motivation": "原作者希望用尽量少的局部基测量，让其移位见证能够检测具有正部分转置的纠缠态。精确答案要确定每个局部维数所需的最少基数，并识别这个见证族在哪些维数无法进行这种检测。",
+      "statement": "对每个正的局部维数 $d$，求满足以下条件的最小正整数 $m$。存在 $\\mathbb C^d$ 中由 $m$ 组两两相互无偏的正交归一基组成的编号基族 $\\mathcal{M}_m$、一个模 $d$ 的移位 $s$，以及 $\\mathbb C^d\\otimes\\mathbb C^d$ 上具有正部分转置的密度矩阵 $\\rho$，使\n$$\n\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal{M}_m,s)\\rho\\bigr)<0.\n$$\n给出适用于所有 $d$ 的确定方法，并指出在哪些维数不存在满足条件的基族、移位和态。若答案有限，须证明该基数可达，并对每个较小基数排除所有允许的基族、移位和态。Lean 目标用一个总能终止的计算来表述精确求值，并用输出 $0$ 表示该维数下无法检测。",
+      "title": "用相互无偏基见证检测正部分转置纠缠所需的精确最少基数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020438-9840-ExactMutuallyUnbiasedBasisMinimumForPptEntanglement",
+  "review_scope": {
+    "boundary_cases": "Zero dimension is outside the correctness condition and zero bases fail by definition. The shift includes all residues. A zero trace expectation fails detection. When no positive count detects, the output is zero.",
+    "correspondence": {
+      "conclusion": "A single terminating computation must give an attainable least positive count when detection is possible and report failure when every count fails.",
+      "correspondence": "The finite complex matrices encode the bases by their columns, both PSD conditions encode the PPT state, and the trace test uses the partial transpose of the original shifted witness.",
+      "definitions": "Sections One and Two define pairwise unbiased orthonormal bases, the canonical first basis, the modular shift, and the witness and its partial transpose in the canonical coordinates.",
+      "hypotheses": "Each positive local dimension is tested on a bipartite space with equal local dimensions. Feasibility requires a positive number of bases, a choice of shift and a positive-partial-transpose density matrix.",
+      "reviewer": "site-review-YWs4mvxkqDndYVFX2yPhJ_qagaXTNnnTMwG-bqkWEOA",
+      "scope": "The target covers the general question in Section Nine for this specific witness family. The frozen manuscript states the choice to express exact determination through one total computation with a zero output for impossibility.",
+      "source_statement": "The last paragraph of Section Nine on page eight of the fixed second arXiv version asks for the general minimum number of mutually unbiased bases needed for bound entanglement detection with the witnesses studied in the paper."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib. The interpretation of the trace sign uses the original paper’s separable-state bound. The TrureTuring certificate is prior evidence for one feasible count.",
+    "domains": "Positive natural dimensions and counts, finite complex matrix bases, a residue modulo the local dimension, and complex matrices on the tensor product of two local spaces of the same dimension.",
+    "nonvacuity": "Detection requires actual bases and a state with a negative expectation. The original paper supplies low-dimensional examples and the pinned four-basis certificate gives a successful case in dimension eight.",
+    "preparer": "site-publication-2629cdfcc67266f3d974c830b92174d2d29541c1",
+    "reviewer": "site-review-YWs4mvxkqDndYVFX2yPhJ_qagaXTNnnTMwG-bqkWEOA",
+    "source_sha256": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226",
+    "target_digest": "40d48ff14f1103bf34c7db354de37bad7710e4c1cf360d465dfea4aa2f33363d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joonwoo Bae",
+      "Anindita Bera",
+      "Dariusz Chruściński",
+      "Beatrix C. Hiesmayr",
+      "Daniel McNulty"
+    ],
+    "locator": "arXiv version two, page eight, Section IX, last paragraph. The problem asks for the general minimum. Page three, Section II, defines the shifted witness and its partial transpose.",
+    "path": "README.md",
+    "prior_credit": "Bae, Bera, Chruściński, Hiesmayr and McNulty posed the minimum question and gave the witness, a general sufficient condition for available families, and low-dimensional results. The TrureTuring team certified detection with four bases in local dimension eight.",
+    "revision": "2629cdfcc67266f3d974c830b92174d2d29541c1",
+    "sha256": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226"
+  },
+  "source_digest": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226",
+  "sources": {
+    "README.md": {
+      "sha256": "f8176a0c345455f5b385bc44ce90e5b6d41996e3e2dd6ede1481e6bf18ff4226"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let detects : ℕ → ℕ → Prop := fun d m =>\n    ∃ (hm : 0 < m) (U : Fin m → Matrix (Fin d) (Fin d) ℂ) (s : Fin d)\n      (ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ),\n      let transposeB : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        fun x y => ρ (x.1, y.2) (y.1, x.2)\n      let projector (a : Fin m) (i : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n        Matrix.vecMulVec (fun x => U a x i) (star (fun x => U a x i))\n      let shifted : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        Finset.univ.sum fun l : Fin d => Matrix.single (l, l + s) (l, l + s) (1 : ℂ)\n      let unshifted : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        (Finset.univ.filter fun a : Fin m => a.val ≠ 0).sum fun a =>\n          Finset.univ.sum fun i : Fin d =>\n            Matrix.kronecker (projector a i) ((projector a i).map (star : ℂ → ℂ))\n      let witness : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        (((d : ℂ) + (m : ℂ) - 1) / (d : ℂ)) • 1 - shifted - unshifted\n      (∀ a, U a ∈ Matrix.unitaryGroup (Fin d) ℂ) ∧\n      U ⟨0, hm⟩ = 1 ∧\n      (∀ a b, a ≠ b → ∀ i j,\n        ‖(Matrix.conjTranspose (U a) * U b) i j‖ ^ 2 = 1 / (d : ℝ)) ∧\n      ρ.PosSemidef ∧ Matrix.trace ρ = 1 ∧ transposeB.PosSemidef ∧\n      (Matrix.trace (witness * ρ)).re < 0\n  ∃ minimum : ℕ → ℕ,\n    Nat.Partrec (fun d => Part.some (minimum d)) ∧\n    ∀ d : ℕ, 0 < d →\n      (minimum d = 0 ∧ ∀ m : ℕ, ¬ detects d m) ∨\n      (detects d (minimum d) ∧ ∀ m : ℕ, detects d m → minimum d ≤ m)\n",
+    "state": "preparing",
+    "target_digest": "40d48ff14f1103bf34c7db354de37bad7710e4c1cf360d465dfea4aa2f33363d"
+  },
+  "target_id": "proposition"
+}
